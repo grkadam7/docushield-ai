@@ -159,7 +159,7 @@ I had him test a real (anonymized) contract that a client had sent him earlier t
 
 ```bash
 # 1. Clone the repo
-git clone https://github.com/your-username/docushield-ai.git
+git clone https://github.com/grkadam7/docushield-ai.git
 cd docushield-ai
 
 # 2. Install dependencies

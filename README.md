@@ -97,7 +97,7 @@ flowchart TD
 
 ### 2. Clone & Install
 ```bash
-git clone https://github.com/your-username/docushield-ai.git
+git clone https://github.com/grkadam7/docushield-ai.git
 cd docushield-ai
 npm install
 ```
