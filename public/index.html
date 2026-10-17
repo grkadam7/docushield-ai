@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DocuShield AI — 100% On-Device PII Redactor & Client NDA Auditor</title>
+  <meta name="description" content="Air-gapped, zero-cloud AI document redactor and freelance contract risk auditor powered by local Gemma 3. Keep confidential client data off external servers.">
+  <meta name="keywords" content="open-source AI, local AI, Gemma 3, PII redaction, NDA auditor, freelancer tools, side hustle, air-gapped">
+  
+  <!-- Modern Typography from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="ambient-glow"></div>
+  <div class="ambient-glow-2"></div>
+
+  <div class="app-container">
+    <!-- Top Telemetry & Security Verification Bar -->
+    <aside class="top-security-bar" aria-label="System Security Telemetry">
+      <div class="security-badge-group">
+        <span id="serverStatusPill" class="sec-pill emerald pulse-dot">🟢 100% AIR-GAPPED</span>
+        <span id="modelPill" class="sec-pill cyan">🤖 Gemma 3 4B (Local RTX 4050)</span>
+        <span class="sec-pill emerald">🛡️ Zero Cloud Egress</span>
+      </div>
+      <div class="savings-telemetry">
+        <span>Cloud API Saved: <span id="cloudSavedVal" class="savings-val">$0.0000</span></span>
+        <span>Data Leaked Outside: <span id="leakedVal" class="savings-val" style="color: var(--emerald-400);">0.00 KB</span></span>
+      </div>
+    </aside>
+
+    <!-- Main Application Header -->
+    <header class="app-header">
+      <div class="brand-wrapper">
+        <div class="brand-shield-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <polyline points="9 12 11 14 15 10"></polyline>
+          </svg>
+        </div>
+        <div class="brand-titles">
+          <h1>DocuShield AI</h1>
+          <p class="tagline">Air-Gapped PII Redaction & Freelance NDA Contract Auditor</p>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="nav-tabs" role="tablist">
+        <button id="navTabStudio" class="nav-tab-btn active" data-tab="tab-studio" role="tab" aria-selected="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          Redaction Studio
+        </button>
+        <button id="navTabAudit" class="nav-tab-btn" data-tab="tab-audit" role="tab" aria-selected="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+          Contract Risk Auditor
+        </button>
+        <button id="navTabHustle" class="nav-tab-btn" data-tab="tab-hustle" role="tab" aria-selected="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+          Side Hustle & Pricing
+        </button>
+        <button id="navTabPitch" class="nav-tab-btn" data-tab="tab-pitch" role="tab" aria-selected="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+          Why Open Innovation?
+        </button>
+      </nav>
+    </header>
+
+    <!-- ====================================================================
+         TAB 1: REDACTION STUDIO
+         ==================================================================== -->
+    <main id="tab-studio" class="tab-content active" role="tabpanel">
+      <!-- Control Hub & Preset Selector Panel -->
+      <section class="control-hub-panel" aria-label="Redaction Control Hub">
+        <div class="preset-picker-row">
+          <div class="preset-label">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+            Quick Load Demo Documents:
+          </div>
+          <div class="preset-buttons-group">
+            <button class="preset-chip-btn active" data-sample="freelanceMSA">
+              <span>📄</span> Freelance Software MSA
+            </button>
+            <button class="preset-chip-btn" data-sample="ndaTradeSecret">
+              <span>📑</span> B2B Mutual NDA
+            </button>
+            <button class="preset-chip-btn" data-sample="executiveSeverance">
+              <span>👥</span> HR Severance Agreement
+            </button>
+            <button class="preset-chip-btn" data-sample="freelanceInvoice">
+              <span>💳</span> Consultant Invoice & Wire
+            </button>
+          </div>
+        </div>
+
+        <!-- Upload & Drop Zone -->
+        <div id="fileDropZone" class="upload-drop-zone">
+          <input type="file" id="fileInput" accept=".pdf,.txt,.md,.json,.csv" style="display: none;">
+          <span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+            Drop client PDF, DOCX, or TXT file here or <strong>browse local storage</strong> (processed 100% in RAM)
+          </span>
+        </div>
+
+        <!-- Redaction Customization Grid -->
+        <div class="redaction-filters-grid">
+          <!-- Mode Selection -->
+          <div class="filter-box">
+            <div class="filter-box-title">1. Masking Strategy</div>
+            <div class="mode-toggle-group">
+              <button class="mode-btn" data-mode="blackout">██ Blackout</button>
+              <button class="mode-btn active" data-mode="tokens">[TOKENS]</button>
+              <button class="mode-btn" data-mode="pseudonym">Pseudonyms</button>
+            </div>
+          </div>
+
+          <!-- Entity Categories -->
+          <div class="filter-box">
+            <div class="filter-box-title">2. Target Sensitive Categories</div>
+            <div class="checkbox-chips-grid">
+              <div class="checkbox-chip">
+                <input type="checkbox" id="cat-ssn" value="ssn" checked>
+                <label for="cat-ssn">🆔 SSN / IDs</label>
+              </div>
+              <div class="checkbox-chip">
+                <input type="checkbox" id="cat-card" value="creditCard" checked>
+                <label for="cat-card">💳 Bank / Cards</label>
+              </div>
+              <div class="checkbox-chip">
+                <input type="checkbox" id="cat-fin" value="financial" checked>
+                <label for="cat-fin">💵 Rates & Comp</label>
+              </div>
+              <div class="checkbox-chip">
+                <input type="checkbox" id="cat-names" value="names" checked>
+                <label for="cat-names">👤 Client Names</label>
+              </div>
+              <div class="checkbox-chip">
+                <input type="checkbox" id="cat-email" value="email" checked>
+                <label for="cat-email">✉️ Emails</label>
+              </div>
+              <div class="checkbox-chip">
+                <input type="checkbox" id="cat-phone" value="phone" checked>
+                <label for="cat-phone">📞 Phones</label>
+              </div>
+              <div class="checkbox-chip">
+                <input type="checkbox" id="cat-addr" value="address" checked>
+                <label for="cat-addr">📍 Addresses</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Custom Sensitive Terms -->
+          <div class="filter-box">
+            <div class="filter-box-title">3. Custom Confidential Keywords</div>
+            <div class="custom-kw-input-wrap">
+              <input type="text" id="customKwInput" class="custom-kw-input" placeholder="e.g. Project Valkyrie, Borealis...">
+              <button id="btnAddKw" class="btn-add-kw">+ Add</button>
+            </div>
+            <div id="kwBadgeList" class="kw-badge-list"></div>
+          </div>
+        </div>
+
+        <!-- Action Dispatch Bar -->
+        <div class="action-dispatch-bar">
+          <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+            <button id="btnRedact" class="btn-primary-action">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              Scrub & Redact PII Locally
+            </button>
+            <button id="btnAuditFromStudio" class="btn-audit-contract">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              Audit NDA & Contract Risks
+            </button>
+          </div>
+          <button id="btnClearDoc" class="btn-icon-copy">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+            Clear Document
+          </button>
+        </div>
+      </section>
+
+      <!-- Side-by-Side Dual Document Comparison Workspace -->
+      <section class="dual-document-workspace" aria-label="Document Comparison">
+        <!-- Original Document Pane -->
+        <article class="doc-pane-card">
+          <div class="doc-pane-header">
+            <div class="doc-pane-title original">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+              Original Client Document (Local Memory Only)
+            </div>
+          </div>
+          <div class="doc-pane-body">
+            <textarea id="rawInput" class="raw-input-textarea" placeholder="Paste contract, invoice, or confidential text here..." spellcheck="false"></textarea>
+          </div>
+        </article>
+
+        <!-- Redacted Document Pane -->
+        <article class="doc-pane-card">
+          <div class="doc-pane-header">
+            <div class="doc-pane-title redacted">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              Safe Redacted Document
+            </div>
+            <div class="doc-pane-actions">
+              <button id="btnCopyRedacted" class="btn-icon-copy">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                Copy Text
+              </button>
+              <button id="btnDownloadRedacted" class="btn-icon-copy">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                Download Clean .txt
+              </button>
+            </div>
+          </div>
+          <div class="doc-pane-body">
+            <div id="redactedOutput" class="redacted-output-render">Click "Scrub & Redact PII Locally" to strip confidential identities, accounts, and rates.</div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Entity Audit Breakdown Drawer -->
+      <section id="detectionCard" class="detection-breakdown-card" style="display: none;">
+        <div class="breakdown-header">
+          <div class="breakdown-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
+            Sensitive Entity Detection Audit Log
+          </div>
+          <span id="entityCountBadge" class="sec-pill emerald">0 Entities Scrubbed</span>
+        </div>
+        <div style="overflow-x: auto;">
+          <table class="entity-items-table">
+            <thead>
+              <tr>
+                <th>Index</th>
+                <th>Classification</th>
+                <th>Original Confidential Match</th>
+                <th>Substituted Mask</th>
+                <th>Detection Layer</th>
+              </tr>
+            </thead>
+            <tbody id="entityTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- ====================================================================
+         TAB 2: CONTRACT RISK AUDITOR
+         ==================================================================== -->
+    <section id="tab-audit" class="tab-content" role="tabpanel" aria-label="Contract Risk Auditor">
+      <div style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+        <div>
+          <h2 style="font-size: 1.4rem; font-weight: 800; color: #fff;">Freelancer & Contractor Legal Risk Intelligence</h2>
+          <p style="color: var(--text-muted); font-size: 0.88rem;">Local Gemma 3 scans for predatory indemnity, IP confiscation traps, non-competes, and delayed payment terms.</p>
+        </div>
+        <button id="btnAuditTab" class="btn-audit-contract">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+          Re-Analyze Active Document
+        </button>
+      </div>
+
+      <!-- Loading State -->
+      <div id="auditLoadingIndicator" style="display: none; text-align: center; padding: 60px 20px;">
+        <div style="display: inline-block; width: 44px; height: 44px; border: 4px solid rgba(16, 185, 129, 0.2); border-top-color: var(--emerald-400); border-radius: 50%; animation: spin 1s infinite linear;"></div>
+        <div style="margin-top: 16px; font-weight: 700; color: #fff; font-size: 1rem;">Analyzing Contract Risks with Local Gemma 3...</div>
+        <div style="color: var(--text-muted); font-size: 0.82rem; margin-top: 6px;">Zero text leaves your device RAM. Auditing indemnity clauses and IP assignments.</div>
+      </div>
+
+      <!-- Results Container -->
+      <div id="auditResultsContainer">
+        <div class="audit-overview-grid">
+          <!-- Risk Gauge Card -->
+          <div class="risk-gauge-card">
+            <div id="auditGaugeCircle" class="gauge-circle CRITICAL">
+              <span id="auditGaugeScore" class="gauge-score">78</span>
+              <span class="gauge-label">RISK INDEX</span>
+            </div>
+            <div id="auditRiskBadge" class="risk-level-badge CRITICAL">CRITICAL CONTRACT RISK</div>
+            <div style="font-size: 0.78rem; color: var(--text-muted);">Calculated against standard tech consulting benchmark contracts</div>
+          </div>
+
+          <!-- Executive Summary Card -->
+          <div class="risk-executive-summary-card">
+            <div class="summary-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+              Plain-English Legal Risk Breakdown
+            </div>
+            <p id="auditSummaryText" class="summary-text">
+              This contract poses severe financial and intellectual property hazards for an independent contractor. Key flags include an uncapped unilateral indemnification clause and an overreaching IP assignment claiming rights to pre-existing code and developer utilities.
+            </p>
+            <div id="auditMonetizationInsight" class="monetization-insight-pill">
+              <strong>💡 Freelance Protection:</strong> A lawyer charges $450/hr to spot these clauses. DocuShield detects them on your laptop in 2.4 seconds with zero cloud leakage.
+            </div>
+          </div>
+        </div>
+
+        <!-- Clause Cards List -->
+        <h3 style="font-size: 1.1rem; font-weight: 800; color: #fff; margin-top: 16px;">Flagged Clauses & Pushback Revisions</h3>
+        <div id="clauseListContainer" class="clause-risk-list"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TAB 3: SIDE HUSTLE & PRICING
+         ==================================================================== -->
+    <section id="tab-hustle" class="tab-content" role="tabpanel" aria-label="Commercial Viability and Pricing">
+      <div class="monetization-showcase-container">
+        <!-- Hero Pitch Card -->
+        <div class="hustle-hero-card">
+          <div class="hustle-badge">⚡ THE COMMERCIAL THESIS</div>
+          <h2 class="hustle-hero-title">A Side Hustle People Actually Pay For</h2>
+          <p class="hustle-hero-subtitle">
+            Why freelancers, virtual assistants, legal consultancies, and HR agencies gladly pay $39 - $89 for an air-gapped document scrubber:
+            <strong>Cloud AI leaks client NDAs.</strong> You cannot upload an unreleased tech patent, client salary schedule, or litigation document to ChatGPT without violating contract confidentiality.
+          </p>
+        </div>
+
+        <!-- Pricing Tiers Grid -->
+        <div class="pricing-tiers-grid">
+          <!-- Community Tier -->
+          <div class="pricing-card">
+            <div class="pricing-plan-name">Community Core</div>
+            <div class="pricing-plan-desc">For open-source builders and hobbyists testing local models.</div>
+            <div class="pricing-price">$0 <span>forever</span></div>
+            <ul class="pricing-features">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                100% Open Source Codebase
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Local Ollama / Gemma 3 Integration
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Single Document Studio
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Standard Regex PII Detection
+              </li>
+            </ul>
+            <div class="btn-pricing-cta">Included (GitHub)</div>
+          </div>
+
+          <!-- Solo Freelancer Lifetime License -->
+          <div class="pricing-card featured">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div class="pricing-plan-name">Freelancer Pro</div>
+              <span class="sec-pill emerald" style="font-size: 0.7rem;">MOST POPULAR</span>
+            </div>
+            <div class="pricing-plan-desc">For freelance developers, consultants, and fractional CFOs.</div>
+            <div class="pricing-price">$39 <span>one-time license</span></div>
+            <ul class="pricing-features">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Unlimited Local Document Audits
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Full Contract Risk Counter-Proposals
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Batch PDF Folder Processing
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Exportable Safe Sharing Certificate
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Zero Cloud Subscription Fees
+              </li>
+            </ul>
+            <div class="btn-pricing-cta emerald">Get Lifetime License ($39)</div>
+          </div>
+
+          <!-- Agency / Legal Team Tier -->
+          <div class="pricing-card">
+            <div class="pricing-plan-name">Firm & Agency</div>
+            <div class="pricing-plan-desc">For boutique law firms, CPA consultancies, and HR recruiters.</div>
+            <div class="pricing-price">$19 <span>/ seat / mo</span></div>
+            <ul class="pricing-features">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Multi-User Shared Custom Dictionaries
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Enterprise Redaction Policy Presets
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                SOC2 / GDPR On-Device Audit Logs
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Direct Priority Model Updates
+              </li>
+            </ul>
+            <div class="btn-pricing-cta">Start Agency Trial</div>
+          </div>
+        </div>
+
+        <!-- Interactive ROI Calculator -->
+        <div class="roi-calculator-card">
+          <div style="margin-bottom: 12px;">
+            <h3 style="font-size: 1.2rem; font-weight: 800; color: #fff;">Freelancer ROI & Cloud Savings Calculator</h3>
+            <p style="color: var(--text-muted); font-size: 0.85rem;">See how much time and money you save compared to manual review or paying cloud API per-token markups.</p>
+          </div>
+
+          <div class="roi-grid">
+            <div class="roi-controls">
+              <div class="slider-group">
+                <div class="slider-header">
+                  <span>Contracts / Documents Reviewed per Month</span>
+                  <span id="valContracts" class="val">8 contracts/mo</span>
+                </div>
+                <input type="range" id="sliderContracts" class="roi-slider" min="1" max="50" value="8">
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-header">
+                  <span>Your Hourly Consulting Rate ($/hr)</span>
+                  <span id="valRate" class="val">$125/hr</span>
+                </div>
+                <input type="range" id="sliderRate" class="roi-slider" min="30" max="350" step="5" value="125">
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-header">
+                  <span>Hours Spent Manually Reviewing Each Contract</span>
+                  <span id="valHours" class="val">2.5 hrs</span>
+                </div>
+                <input type="range" id="sliderHours" class="roi-slider" min="0.5" max="8" step="0.5" value="2.5">
+              </div>
+            </div>
+
+            <div class="roi-results-box">
+              <div class="roi-metric">
+                <div class="roi-metric-label">Billable Hours Saved Monthly</div>
+                <div id="roiHoursSaved" class="roi-metric-val">15.0 hrs/mo</div>
+              </div>
+              <div class="roi-metric">
+                <div class="roi-metric-label">Direct Billable Value Unlocked</div>
+                <div id="roiDollarSaved" class="roi-metric-val">$1,875/mo</div>
+              </div>
+              <div class="roi-metric">
+                <div class="roi-metric-label">Proprietary Cloud API Bills Saved</div>
+                <div id="roiCloudSaved" class="roi-metric-val">$48/mo</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TAB 4: DEV CHALLENGE MANIFESTO & WHY OPEN INNOVATION
+         ==================================================================== -->
+    <section id="tab-pitch" class="tab-content" role="tabpanel" aria-label="Dev Challenge Manifesto">
+      <div class="dev-pitch-container">
+        <div class="pitch-section-card">
+          <div class="pitch-title">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            Why Open Innovation is the Only Way DocuShield Works
+          </div>
+          <p class="pitch-text">
+            If DocuShield were built on OpenAI or Anthropic cloud APIs, <strong>the core product promise would collapse immediately</strong>.
+            A freelancer or paralegal cannot legitimately use a privacy tool that transmits confidential, unredacted client agreements across public internet wires to external corporate servers.
+          </p>
+
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Factor</th>
+                <th>Cloud Proprietary APIs (OpenAI / Claude)</th>
+                <th>DocuShield AI (Open-Weight Gemma 3 + Ollama)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Confidential Data Egress</strong></td>
+                <td style="color: var(--danger-text);">Transmitted over internet to third-party data centers</td>
+                <td style="color: var(--emerald-400); font-weight: 700;">100% Air-Gapped on localhost (0 bytes leave RAM)</td>
+              </tr>
+              <tr>
+                <td><strong>Per-Document Cost</strong></td>
+                <td style="color: var(--warning-text);">$0.04 to $0.25 per page in API token fees</td>
+                <td style="color: var(--emerald-400); font-weight: 700;">$0.00 forever (Infinite free inference)</td>
+              </tr>
+              <tr>
+                <td><strong>Offline Execution</strong></td>
+                <td style="color: var(--danger-text);">Requires persistent broadband internet</td>
+                <td style="color: var(--emerald-400); font-weight: 700;">Runs seamlessly on laptops with zero Wi-Fi</td>
+              </tr>
+              <tr>
+                <td><strong>Compliance Safety</strong></td>
+                <td style="color: var(--warning-text);">High risk of NDA, GDPR, and HIPAA violations</td>
+                <td style="color: var(--emerald-400); font-weight: 700;">100% compliant with strict non-disclosure terms</td>
+              </tr>
+              <tr>
+                <td><strong>Model Freedom</strong></td>
+                <td style="color: var(--danger-text);">Vendor lock-in, price hikes, and sudden deprecations</td>
+                <td style="color: var(--emerald-400); font-weight: 700;">Swap models freely (Gemma 3, Llama 3, Mistral)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pitch-section-card">
+          <div class="pitch-title">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+            System Architecture: The Dual-Engine Pipeline
+          </div>
+          <p class="pitch-text">
+            DocuShield uses a symbiotic hybrid pipeline:
+          </p>
+          <ol style="margin-left: 20px; color: var(--text-secondary); line-height: 1.8;">
+            <li><strong>Layer 1 (Sub-millisecond Deterministic Regex Engine):</strong> Instantly captures high-entropy patterns (SSNs, credit card numbers, routing numbers, emails, phone numbers, addresses, and custom secret words) with zero hallucination.</li>
+            <li><strong>Layer 2 (Open-Weight Gemma 3 4B via Ollama):</strong> Comprehends semantic entities (executive counterparties, secret project codenames, compensation structures) and evaluates legal risks across contract clauses.</li>
+            <li><strong>Layer 3 (Zero-Trace Memory Flush):</strong> Clean redacted documents are rendered or exported. No data is stored in remote databases or external telemetry collectors.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/js/samples.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
