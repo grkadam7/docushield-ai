@@ -7,7 +7,7 @@
 [![Local AI](https://img.shields.io/badge/Model-Gemma%203%204B-cyan)](https://ollama.com/library/gemma3)
 [![Runtime](https://img.shields.io/badge/Runtime-Ollama%20Air--Gapped-green)](https://ollama.ai)
 [![Privacy](https://img.shields.io/badge/Cloud%20Data%20Leak-0.00%25-brightgreen)](file:///README.md)
-[![License](https://img.shields.io/badge/License-MIT-blue.svg)](file:///LICENSE)
+[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 ---
 
@@ -124,4 +124,6 @@ Open **`http://localhost:3000`** in your browser.
 
 ## 📄 License
 
-MIT License. Built with pride for the **Hacktoberfest 2026 DEV Challenge**.
+DocuShield AI's original source code is available under the [MIT License](LICENSE). Third-party packages and separately installed models retain their own terms.
+
+Built with pride for the **Hacktoberfest 2026 DEV Challenge**.
